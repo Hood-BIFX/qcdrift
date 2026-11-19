@@ -21,7 +21,7 @@
 #' 
 #' @export
 #' @importFrom dplyr group_by mutate ungroup
-qc_drift_correction <- function(raw_data, correction_function = correct_linear, ...)
+qc_drift_correction <- function(raw_data, correction_function = correct_linear)
 {
   corrected_data <- group_by(raw_data, metabolites) |>
     mutate(corrected_abundance = correction_function(io, abundance, qc)) |>

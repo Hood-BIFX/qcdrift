@@ -1,3 +1,3 @@
 library(testthat)
 
-test_check("msdata")
+test_check("qcdrift")

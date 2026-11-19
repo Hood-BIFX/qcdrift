@@ -9,7 +9,7 @@
 #' @return A `prcomp` object with the PCA results
 #'
 #' @importFrom tidyr pivot_wider
-#' @importFrom stats prcomp
+#' @importFrom stats prcomp var
 #' @export
 run_pca <- function(data, vbl)
 {

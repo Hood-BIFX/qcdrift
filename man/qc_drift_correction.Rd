@@ -5,7 +5,7 @@
 \alias{correct_linear}
 \title{Correct for QC Drift}
 \usage{
-qc_drift_correction(raw_data, correction_function = correct_linear, ...)
+qc_drift_correction(raw_data, correction_function = correct_linear)
 
 correct_linear(io, abundance, qc, metabolites)
 }

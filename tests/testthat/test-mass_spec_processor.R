@@ -48,7 +48,7 @@ test_that("calculate_stats works correctly", {
 # Integration test for process_runs()
 test_that("process_runs executes without error", {
   # Path to the test data file included in the package
-  filepath <- system.file("extdata", "RawMassSpec.xlsx", package = "msdata")
+  filepath <- system.file("extdata", "RawMassSpec.xlsx", package = "qcdrift")
   
   # Check if the file exists
   if (file.exists(filepath)) {
@@ -76,7 +76,7 @@ test_that("process_runs executes without error", {
 })
 
 test_that("process_runs returns a list", {
-  filepath <- system.file("extdata", "RawMassSpec.xlsx", package = "msdata")
+  filepath <- system.file("extdata", "RawMassSpec.xlsx", package = "qcdrift")
   if (file.exists(filepath)) {
     result <- process_runs(filepath, sheet_name = "Sheet1")
     expect_type(result, type="list")
