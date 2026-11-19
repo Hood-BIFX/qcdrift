@@ -2,22 +2,64 @@
 % Please edit documentation in R/read.R
 \name{read_and_clean_data}
 \alias{read_and_clean_data}
+\alias{read_and_clean_data_v1}
+\alias{read_and_clean_data_v2}
 \title{Read and Clean Mass Spectrometry Data}
 \usage{
-read_and_clean_data(filepath, sheet_name = 1, qc_starts_with = "QC")
+read_and_clean_data(
+  filepath,
+  metadata = NULL,
+  sheet_name = 1,
+  qc_starts_with = "QC",
+  version = NULL
+)
+
+read_and_clean_data_v1(filepath, sheet_name, qc_starts_with)
+
+read_and_clean_data_v2(filepath, metadata, qc_starts_with)
 }
 \arguments{
-\item{filepath}{Path to the Excel file.}
+\item{filepath}{Path to the input file.}
+
+\item{metadata}{Path to the file containing injection order and other metadata (default is \code{NULL} and ignored for \code{v1}).}
 
 \item{sheet_name}{The name or index of the sheet to read. Defaults to 1.}
 
 \item{qc_starts_with}{A character string prefix to identify QC samples. Defaults to 'QC'.}
+
+\item{version}{Version number for different input formats (default is \code{NULL}). See details below.}
 }
 \value{
-A tibble in long format with columns: \code{metabolites}, \code{sample}, \code{abundance}, \code{io} (injection order), and \code{qc} (a boolean indicating if the sample is a QC sample).
+A tibble in long format with columns: \code{metabolites}, \code{sample}, \code{abundance}, \code{io} (injection order), \code{qc}
+(a boolean indicating if the sample is a QC sample), and other metadata columns defined in \code{metadata}.
 }
 \description{
 This function reads a sheet from an Excel file containing mass spectrometry data,
 handles duplicate metabolite names, and transforms the data into a long format.
 It also adds injection order and identifies QC samples.
+}
+\details{
+Version specifies which format the data follow to maintain backward compatability with past assays. When \code{NULL}, the file
+type of \code{filepath} is checked: \code{v1} is used for excel files, and \code{v2} is used for csv files.
+
+\code{v1} is an excel file with metabolite ID in the first column, followed by a column of data for each sample.
+The first non-header row contains injection order for each sample (first column is labeled "IO").
+See \code{system.file("extdata", "RawMassSpec.xlsx", package = "qcdrift")} for an example.
+
+\code{v2} expects two csv files, the first with raw metebolite data (\code{filepath}) where first column is metabolite ID (exact name is ignored),
+with subsequent columns for each sample. Headers for the sample columns are sample names associated with the \verb{Sample Name}
+column of \code{metadata}. The metadata file (\code{metadata}) contains columns titled \verb{Sample Name} (associated with column
+headers in \code{filepath}) and \code{IO} containing injection order, followed by (optional) columns with additional metadata.
+See \code{system.file("extdata", "toy_omics.csv", package = "qcdrift")} and
+\code{system.file("extdata", "toy_io.csv", package = "qcdrift")} for examples.
+}
+\examples{
+# Two csv files (v2)
+filepath <- system.file("extdata", "toy_omics.csv", package = "qcdrift")
+metadata <- system.file("extdata", "toy_io.csv", package = "qcdrift")
+read_and_clean_data(filepath, metadata)
+
+# Single excel file (v1)
+read_and_clean_data(system.file("extdata", "RawMassSpec.xlsx", package = "qcdrift"))
+
 }
