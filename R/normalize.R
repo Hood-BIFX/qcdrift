@@ -25,7 +25,7 @@ normalize_data <- function(corrected_data, method = "tsn") {
   if (method == "auto") {
     # Autoscale (Z-score Scaling)
     data_t <- t(corrected_wide)
-    scaled_data <- scale(data_t, center = TRUE, scale = TRUE)
+    scaled_data <- t(scale(data_t, center = TRUE, scale = TRUE))
 
   } else if (method == "tsn") {
     # Total Sum Normalization (TSN)
